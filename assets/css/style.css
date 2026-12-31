@@ -148,3 +148,13 @@
       outline: none;
       box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.45);
     }
+
+    /* Accessibility: Enhanced Contrast for secondary text */
+    .text-slate-400 {
+      color: #94a3b8; /* Tailwind's slate-400 */
+    }
+    @media (prefers-color-scheme: dark) {
+      .text-slate-400 {
+        color: #cbd5e1; /* Lighter slate-300 for better contrast on true dark */
+      }
+    }

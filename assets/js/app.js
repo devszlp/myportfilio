@@ -30,9 +30,16 @@
       typeLoop();
 
       $("#nav-toggle").on("click", function () {
-        const open = $("#mobile-menu").toggleClass("hidden").hasClass("hidden") === false;
+        const $menu = $("#mobile-menu");
+        const isHidden = $menu.hasClass("hidden");
+        $menu.toggleClass("hidden");
+        const open = !isHidden;
         $(this).attr("aria-expanded", open);
         $(this).find("i").toggleClass("fa-bars fa-xmark");
+
+        if (open) {
+          $menu.find("a").first().focus();
+        }
       });
 
       $("#mobile-menu a, #nav-links a").on("click", function () {
@@ -88,13 +95,17 @@
       }
 
       $("#chat-toggle").on("click", function () {
-        const opening = $("#chat-panel").hasClass("hidden");
-        $("#chat-panel").toggleClass("hidden");
+        const $panel = $("#chat-panel");
+        const opening = $panel.hasClass("hidden");
+        $panel.toggleClass("hidden");
         $(this).attr("aria-expanded", opening);
+        if (opening) {
+          $("#chat-input").focus();
+        }
       });
       $("#chat-close").on("click", function () {
         $("#chat-panel").addClass("hidden");
-        $("#chat-toggle").attr("aria-expanded", "false");
+        $("#chat-toggle").attr("aria-expanded", "false").focus();
       });
       $("#chat-form").on("submit", function (e) {
         e.preventDefault();
