@@ -46,6 +46,13 @@
     .orb-2 { width: 340px; height: 340px; background: #7c3aed; top: 40%; right: -120px; animation-delay: -4s; }
     .orb-3 { width: 180px; height: 180px; background: #ec4899; bottom: 12%; left: 30%; animation-delay: -8s; }
 
+    @media (max-width: 640px) {
+      .orb-1 { width: 150px; height: 150px; left: -40px; opacity: 0.3; }
+      .orb-2 { width: 200px; height: 200px; right: -60px; opacity: 0.3; }
+      .orb-3 { width: 120px; height: 120px; opacity: 0.3; }
+      .shape-square, .shape-circle, .shape-tri { display: none; }
+    }
+
     @keyframes float {
       0%, 100% { transform: translateY(0) translateX(0); }
       50% { transform: translateY(-28px) translateX(18px); }
